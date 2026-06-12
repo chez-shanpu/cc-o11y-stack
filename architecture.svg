@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 780" font-family="system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif" font-size="16">
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <style>
+      text { dominant-baseline: central; text-anchor: middle; fill: #222; stroke: none; }
+      .container-title { text-anchor: start; font-weight: 600; letter-spacing: 0.5px; font-size: 15px; }
+      .node-title { font-weight: 600; letter-spacing: 0.5px; font-size: 16px; }
+      .sub { font-size: 14px; fill: #333; }
+      .edge-label { font-size: 13px; fill: #222; }
+      .edge-label-bg { fill: #ffffff; stroke: none; }
+    </style>
+  </defs>
+
+  <rect id="background" x="0" y="0" width="930" height="780" fill="#ffffff"/>
+
+  <g id="layer-containers">
+    <g id="group-stack">
+      <rect x="290" y="40" width="620" height="700" rx="6" ry="6"
+            fill="#F5F5F5" stroke="#666666" stroke-width="1.5" fill-opacity="0.3"/>
+      <rect x="290" y="40" width="620" height="24" rx="6" ry="6"
+            fill="#F5F5F5" stroke="#666666" stroke-width="1.5"/>
+      <text x="310" y="52" class="container-title">Docker Compose (cc-o11y-stack)</text>
+    </g>
+  </g>
+
+  <g id="layer-nodes">
+    <g id="node-claude-code">
+      <rect x="40" y="298" width="190" height="64" rx="8" ry="8"
+            fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5"/>
+      <text x="135" y="322" class="node-title">Claude Code</text>
+      <text x="135" y="344" class="sub">OTLP metrics / logs</text>
+    </g>
+    <g id="node-statusline">
+      <rect x="40" y="543" width="190" height="64" rx="8" ry="8"
+            fill="#F5F5F5" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="135" y="567" class="node-title">scripts/statusline.sh</text>
+      <text x="135" y="589" class="sub">rate_limits collector</text>
+    </g>
+
+    <g id="node-alloy">
+      <rect x="330" y="140" width="210" height="100" rx="8" ry="8"
+            fill="#FFE6CC" stroke="#D79B00" stroke-width="1.5"/>
+      <text x="435" y="164" class="node-title">Alloy</text>
+      <text x="435" y="186" class="sub">stack container logs</text>
+      <text x="435" y="205" class="sub">via Docker socket</text>
+      <text x="435" y="224" class="sub">localhost:12345 (UI)</text>
+    </g>
+    <g id="node-otel-collector">
+      <rect x="330" y="288" width="210" height="84" rx="8" ry="8"
+            fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.5"/>
+      <text x="435" y="312" class="node-title">OTel Collector</text>
+      <text x="435" y="334" class="sub">routes metrics and logs</text>
+      <text x="435" y="353" class="sub">gRPC :4317 / HTTP :4318</text>
+    </g>
+    <g id="node-volume-metrics">
+      <rect x="330" y="436" width="210" height="68" rx="8" ry="8"
+            fill="#FFE6CC" stroke="#D79B00" stroke-width="1.5"/>
+      <text x="435" y="460" class="node-title">volume-metrics</text>
+      <text x="435" y="482" class="sub">named volume usage (du, 60s)</text>
+    </g>
+
+    <g id="node-loki">
+      <path d="M 640,152 a100,12 0 0 0 200,0 a100,12 0 0 0 -200,0 v90 a100,12 0 0 0 200,0 v-90"
+            fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5"/>
+      <path d="M 640,152 a100,12 0 0 0 200,0" fill="none" stroke="#9673A6" stroke-width="1.5"/>
+      <text x="740" y="176" class="node-title">Loki</text>
+      <text x="740" y="197" class="sub">logs / events</text>
+      <text x="740" y="215" class="sub">31-day retention</text>
+      <text x="740" y="233" class="sub">localhost:3100</text>
+    </g>
+    <g id="node-victoriametrics">
+      <path d="M 640,432 a100,12 0 0 0 200,0 a100,12 0 0 0 -200,0 v90 a100,12 0 0 0 200,0 v-90"
+            fill="#E1D5E7" stroke="#9673A6" stroke-width="1.5"/>
+      <path d="M 640,432 a100,12 0 0 0 200,0" fill="none" stroke="#9673A6" stroke-width="1.5"/>
+      <text x="740" y="458" class="node-title">VictoriaMetrics</text>
+      <text x="740" y="480" class="sub">metrics, 90-day retention</text>
+      <text x="740" y="498" class="sub">localhost:8428 (/vmui)</text>
+    </g>
+
+    <g id="node-grafana">
+      <rect x="640" y="580" width="210" height="130" rx="8" ry="8"
+            fill="#D5E8D4" stroke="#82B366" stroke-width="1.5"/>
+      <text x="745" y="604" class="node-title">Grafana</text>
+      <text x="745" y="628" class="sub">anonymous Admin, no login</text>
+      <text x="745" y="648" class="sub">dashboards: "Claude Code",</text>
+      <text x="745" y="667" class="sub">"Docker Compose Services"</text>
+      <text x="745" y="690" class="sub">localhost:3000</text>
+    </g>
+  </g>
+
+  <g id="layer-edges" fill="none" stroke="#333" stroke-width="1.5">
+    <path id="edge-claude-code-otel-collector" d="M 230,330 L 330,330" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="261" y="302" width="38" height="20"/>
+      <text class="edge-label" x="280" y="312">OTLP</text>
+      <rect class="edge-label-bg" x="238" y="338" width="84" height="20"/>
+      <text class="edge-label" x="280" y="348">(gRPC :4317)</text>
+    </g>
+
+    <path id="edge-claude-code-statusline" d="M 135,362 L 135,543" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="81" y="427" width="108" height="20"/>
+      <text class="edge-label" x="135" y="437">statusline JSON</text>
+      <rect class="edge-label-bg" x="88" y="449" width="94" height="20"/>
+      <text class="edge-label" x="135" y="459">(rate_limits)</text>
+    </g>
+
+    <path id="edge-statusline-victoriametrics" d="M 230,575 L 600,575 L 600,500 L 640,500" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="326" y="565" width="188" height="20"/>
+      <text class="edge-label" x="420" y="575">Prometheus push API (:8428)</text>
+    </g>
+
+    <path id="edge-otel-collector-victoriametrics" d="M 540,350 L 590,350 L 590,445 L 640,445" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="552" y="376" width="76" height="20"/>
+      <text class="edge-label" x="590" y="386">Prometheus</text>
+      <rect class="edge-label-bg" x="546" y="398" width="88" height="20"/>
+      <text class="edge-label" x="590" y="408">remote write</text>
+    </g>
+
+    <path id="edge-otel-collector-loki" d="M 540,310 L 590,310 L 590,215 L 640,215" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="549" y="242" width="82" height="20"/>
+      <text class="edge-label" x="590" y="252">native OTLP</text>
+      <rect class="edge-label-bg" x="563" y="264" width="54" height="20"/>
+      <text class="edge-label" x="590" y="274">(/otlp)</text>
+    </g>
+
+    <path id="edge-alloy-loki" d="M 540,190 L 640,190" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <text class="edge-label" x="590" y="172">container logs</text>
+    </g>
+
+    <path id="edge-volume-metrics-victoriametrics" d="M 540,470 L 640,470" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <text class="edge-label" x="590" y="452">Prometheus</text>
+      <text class="edge-label" x="590" y="490">push</text>
+    </g>
+
+    <path id="edge-grafana-victoriametrics" d="M 720,580 L 720,534" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="694" y="547" width="52" height="20"/>
+      <text class="edge-label" x="720" y="557">PromQL</text>
+    </g>
+
+    <path id="edge-grafana-loki" d="M 850,645 L 875,645 L 875,215 L 840,215" marker-end="url(#arrow-end)"/>
+    <g class="edge-label-group">
+      <rect class="edge-label-bg" x="851" y="390" width="48" height="20"/>
+      <text class="edge-label" x="875" y="400">LogQL</text>
+    </g>
+  </g>
+</svg>
