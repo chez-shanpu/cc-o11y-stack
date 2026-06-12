@@ -1,0 +1,41 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Claude Code exports delta temporality by default; convert to cumulative
+  # because the prometheusremotewrite exporter drops delta metrics.
+  deltatocumulative: {}
+  batch: {}
+
+exporters:
+  prometheus_remote_write:
+    endpoint: http://victoriametrics:8428/api/v1/write
+    # no unit/_total suffixes; dashboards depend on these metric names
+    translation_strategy: UnderscoreEscapingWithoutSuffixes
+    resource_to_telemetry_conversion:
+      enabled: true
+    # 0 = retry forever instead of dropping batches after the default ~5m
+    retry_on_failure:
+      max_elapsed_time: 0
+  otlp_http/loki:
+    endpoint: http://loki:3100/otlp
+    # retry forever — loki has no healthcheck (distroless image) and may
+    # spend minutes replaying its WAL after a crash
+    retry_on_failure:
+      max_elapsed_time: 0
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [deltatocumulative, batch]
+      exporters: [prometheus_remote_write]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp_http/loki]

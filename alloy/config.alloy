@@ -1,0 +1,39 @@
+discovery.docker "stack" {
+	host = "unix:///var/run/docker.sock"
+
+	// Select targets by the fixed label set in compose.yaml; the compose
+	// project-name label changes with -p / COMPOSE_PROJECT_NAME.
+	filter {
+		name   = "label"
+		values = ["cc-o11y.logs=true"]
+	}
+}
+
+discovery.relabel "stack" {
+	targets = []
+
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		target_label  = "service_name"
+	}
+
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
+	}
+}
+
+loki.source.docker "stack" {
+	host          = "unix:///var/run/docker.sock"
+	targets       = discovery.docker.stack.targets
+	relabel_rules = discovery.relabel.stack.rules
+	labels        = {job = "docker"}
+	forward_to    = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}
